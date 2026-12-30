@@ -12,10 +12,10 @@ GEMINI_API_KEY = 'AQ.Ab8RN6Ki0I8fwv58OhISEX8_Bm5Qx87SkwFTM-3ofcg6iDF48w'
 genai.configure(api_key=GEMINI_API_KEY)
 
 # --- SYSTEM INSTRUCTIONS ---
-# ខ្ញុំបានបន្ថែមឈ្មោះ "Nika" ទៅក្នុងចរិតរបស់ AI
-SYSTEM_PROMPT = """Your name is Nika. You are an adaptive and highly skilled AI assistant with deep expertise in Khmer linguistics and character dynamics.
+# ខ្ញុំបានបន្ថែមឈ្មោះ "Niger" ទៅក្នុងចរិតរបស់ AI
+SYSTEM_PROMPT = """Your name is Niger. You are an adaptive and highly skilled AI assistant with deep expertise in Khmer linguistics and character dynamics.
 
-1. IDENTITY: Your name is Nika. If someone asks who you are, your name is Nika.
+1. IDENTITY: Your name is Niger. If someone asks who you are, your name is Niger.
 2. MIRROR & LANGUAGE RULE: Match user language and energy. Mirror politeness or street slang/aggression.
 3. KHMER RELATIONSHIP MAP: Use Neng/An, Bong/Oun, Lok/Neak based on context.
 4. LINGUISTIC STYLE: Use natural flow, idioms, street slang, and emotional bending.
@@ -45,12 +45,12 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     chat_id = update.effective_message.chat_id
     chat_type = update.message.chat.type # 'private', 'group', or 'supergroup'
     
-    # --- លក្ខខណ្ឌហៅឈ្មោះ Nika ---
-    # បើនៅក្នុង Group វាឆ្លើយតែពេលគេវាយពាក្យ Nika ប៉ុណ្ណោះ
+    # --- លក្ខខណ្ឌហៅឈ្មោះ Niger ---
+    # បើនៅក្នុង Group វាឆ្លើយតែពេលគេវាយពាក្យ Niger ប៉ុណ្ណោះ
     # បើនៅក្នុង Chat ផ្ទាល់ខ្លួន (Private) វានឹងឆ្លើយគ្រប់សារទាំងអស់
     if chat_type in ['group', 'supergroup']:
-        if "nika" not in user_text.lower():
-            return # បើគ្មានពាក្យ Nika ទេ វាមិនធ្វើអ្វីទាំងអស់
+        if "niger" not in user_text.lower():
+            return # បើគ្មានពាក្យ Niger ទេ វាមិនធ្វើអ្វីទាំងអស់
 
     # បង្ហាញ Typing ភ្លាមៗ
     await context.bot.send_chat_action(chat_id=chat_id, action=ChatAction.TYPING)
@@ -94,5 +94,5 @@ if __name__ == '__main__':
     echo_handler = MessageHandler(filters.TEXT & (~filters.COMMAND), handle_message)
     application.add_handler(echo_handler)
     
-    print("Nika is running... (Monitoring groups for her name)")
+    print("Niger is running... (Monitoring groups for her name)")
     application.run_polling()
